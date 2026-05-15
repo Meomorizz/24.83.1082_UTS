@@ -1,0 +1,335 @@
+:root {
+
+  --bg: #ffffff;
+  --text: #111111;
+
+  --secondary: #f3f3f3;
+  --card: #ffffff;
+
+  --border: rgba(0,0,0,0.08);
+
+  --nav: rgba(255,255,255,0.75);
+
+  --gold: #c29049;
+
+  --hero-bg: #efefef;
+  --stats-bg: #f7f7f7;
+
+  --tab-bg: #e0e0e0;
+
+  --tab-active: #111111;
+  --tab-active-text: #ffffff;
+}
+
+[data-theme="dark"] {
+
+  --bg: #0f0f0f;
+  --text: #ffffff;
+
+  --secondary: #181818;
+  --card: #151515;
+
+  --border: rgba(255,255,255,0.08);
+
+  --nav: rgba(15,15,15,0.75);
+
+  --hero-bg: #121212;
+  --stats-bg: #181818;
+
+  --tab-bg: #242424;
+
+  --tab-active: #ffffff;
+  --tab-active-text: #111111;
+}
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s ease;
+  overflow-x: hidden;
+}
+
+section {
+  padding: 100px 0;
+}
+
+/* =========================
+   GLOBAL ANIMATION SYSTEM
+========================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-up {
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.custom-nav {
+  background: var(--nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text) !important;
+}
+
+.nav-link {
+  color: var(--text) !important;
+  margin-left: 10px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--gold) !important;
+  transform: translateY(-1px);
+}
+
+.theme-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: var(--secondary);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+.theme-btn:hover {
+  transform: rotate(15deg);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero-section {
+  min-height: 100vh;
+  background: var(--hero-bg);
+  padding-top: 140px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* cinematic glow */
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.08));
+  pointer-events: none;
+}
+
+.hero-title h1 {
+  font-size: clamp(38px, 6vw, 90px);
+  font-weight: 700;
+  letter-spacing: -3px;
+  animation: fadeUp 1s ease;
+}
+
+.hero-title p {
+  opacity: 0.6;
+  font-size: 18px;
+  animation: fadeUp 1.2s ease;
+}
+
+/* =========================
+   CAR IMAGE PREMIUM
+========================= */
+
+.hero-car,
+.performance-car {
+  width: 100%;
+  filter: drop-shadow(0 30px 40px rgba(0,0,0,0.25));
+  transition: all 0.5s ease;
+  will-change: transform, filter;
+}
+
+.hero-car:hover,
+.performance-car:hover {
+  transform: translateY(-10px) scale(1.02);
+  filter: drop-shadow(0 50px 70px rgba(0,0,0,0.35));
+}
+
+/* =========================
+   PERFORMANCE
+========================= */
+
+.performance-section {
+  background: var(--stats-bg);
+}
+
+.performance-box {
+  text-align: center;
+  padding: 20px;
+  animation: fadeUp 0.8s ease;
+}
+
+.performance-box h2 {
+  font-size: clamp(40px, 5vw, 80px);
+  font-weight: 700;
+}
+
+.performance-box p {
+  opacity: 0.6;
+}
+
+/* =========================
+   CARDS (GLOBAL)
+========================= */
+
+.feature-card,
+.contact-card,
+.auth-card,
+.testimonial-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  transition: 0.4s ease;
+  animation: fadeUp 0.8s ease;
+}
+
+.feature-card:hover,
+.contact-card:hover,
+.auth-card:hover,
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   TESTIMONI FIX + ANIMATION
+========================= */
+
+.testimonial-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.6s ease;
+}
+
+.testimonial-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header {
+  padding-top: 140px;
+  padding-bottom: 80px;
+  text-align: center;
+  background: var(--secondary);
+  animation: fadeIn 1s ease;
+}
+
+.page-header h1 {
+  font-size: 60px;
+  font-weight: 700;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn-gold {
+  background: var(--gold);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 50px;
+  border: none;
+  transition: 0.3s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(194,144,73,0.3);
+}
+
+/* =========================
+   FOOTER FIX
+========================= */
+
+footer {
+  padding: 30px;
+  text-align: center;
+  background: var(--secondary);
+  border-top: 1px solid var(--border);
+  opacity: 0.8;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 992px) {
+
+  .hero-title h1 {
+    font-size: 60px;
+  }
+
+  .page-header h1 {
+    font-size: 40px;
+  }
+}
+
+.testimonial-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+/* saat aktif */
+.testimonial-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* hover feel premium */
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+}
